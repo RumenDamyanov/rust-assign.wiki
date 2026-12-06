@@ -23,7 +23,16 @@ fn main() -> Result<(), rumenx_assign::Error> {
 }
 ```
 
-Ada goes to Center, Bo to North, Chen to South. The pairs are `(row, column)` in the table you passed. Map them back onto your own records.
+Ada goes to Center, Bo to North, Chen to South.
+
+| Driver | Slot | Seconds |
+| --- | --- | ---: |
+| Ada | Center | 4 |
+| Bo | North | 5 |
+| Chen | South | 5 |
+| **Total** |  | **14** |
+
+The pairs are `(row, column)` in the table you passed. Map them back onto your own records.
 
 `assignment.guarantee()` is `Guarantee::Optimal` for Hungarian, Jonker–Volgenant, auction, and enumerate. It is `Guarantee::Heuristic` for both greedy solvers.
 

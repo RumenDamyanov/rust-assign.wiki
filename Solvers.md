@@ -1,6 +1,15 @@
 # Solvers
 
-Every solver takes the same table and returns the same kind of result: pairs, a total, and the rows and columns that were left unused. Pick the solver in the call.
+Every solver takes the same table and returns the same kind of result: pairs, a total, and the rows and columns that were left unused.
+
+| Solver | Guarantee | Bound | Use it when |
+| --- | --- | --- | --- |
+| Hungarian | Optimal total | O(n³) | The cycle must be the best sum. This is the default. |
+| Jonker–Volgenant | Optimal total | O(n³), smaller constant | The batch is large enough that the constant matters. |
+| Auction | Optimal total on integers | O(n A log(nC)) | You want the same optimum from a bidding method. |
+| Greedy | Cheapest remaining pair | O(DS log DS) | The rule itself is "closest open pair first". |
+| Greedy by row | Each row takes its best free column | O(DS) | Row order is a priority you already chose. |
+| Enumerate | Optimal total | O(n!) | The longer side is at most 10 and you want every permutation checked. |
 
 ```rust
 use rumenx_assign::{solve, Objective, Solver};
